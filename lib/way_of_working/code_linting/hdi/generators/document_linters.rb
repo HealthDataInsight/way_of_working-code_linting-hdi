@@ -1,9 +1,7 @@
 # frozen_string_literal: true
 
 require 'active_support'
-require 'active_support/core_ext/string'
-require 'nokogiri'
-require 'open-uri'
+require 'active_support/core_ext/string/inflections'
 require 'thor'
 require 'way_of_working/paths'
 
@@ -51,6 +49,10 @@ module WayOfWorking
           private
 
           def parse_linter_types_html
+            # Lazy-loaded so requiring the plugin doesn't slow every command
+            require 'nokogiri'
+            require 'open-uri'
+
             # Parse HTML from the supported linters URL
             doc = Nokogiri::HTML(URI.parse(SUPPORTED_LINTERS_URL).read)
 

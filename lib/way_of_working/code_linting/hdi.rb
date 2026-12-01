@@ -4,12 +4,8 @@ require 'way_of_working'
 require_relative 'hdi/paths'
 require 'zeitwerk'
 
-# If way_of_working-audit-github is used we can add a rule
-begin
-  require 'way_of_working/audit/github/rules/registry'
-  require_relative 'hdi/github_audit_rule'
-rescue LoadError # rubocop:disable Lint/SuppressedException
-end
+# Register the GitHub audit rule (the registry is bundled with way_of_working)
+require_relative 'hdi/github_audit_rule'
 
 loader = Zeitwerk::Loader.for_gem_extension(WayOfWorking::CodeLinting)
 loader.collapse("#{__dir__}/hdi/generators/concerns")
@@ -48,6 +44,8 @@ module WayOfWorking
                      This will create:
                          .github/workflows/mega-linter.yml
                          .mega-linter.yml
+
+                     and add the MegaLinter badge to the README badge panel, if present
                LONGDESC
     end
   end

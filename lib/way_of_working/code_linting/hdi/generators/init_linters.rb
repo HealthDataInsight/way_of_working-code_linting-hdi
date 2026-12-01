@@ -2,7 +2,6 @@
 
 require 'thor'
 require 'way_of_working/paths'
-require 'octokit'
 
 module WayOfWorking
   module CodeLinting
@@ -152,6 +151,9 @@ module WayOfWorking
 
           def octokit_client
             @octokit_client ||= begin
+              # Lazy-loaded so requiring the plugin doesn't slow every command
+              require 'octokit'
+
               # Try to use GITHUB_TOKEN environment variable, or let Octokit use netrc
               token = ENV.fetch('GITHUB_TOKEN', nil)
               Octokit::Client.new(access_token: token)

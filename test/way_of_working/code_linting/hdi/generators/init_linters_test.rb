@@ -89,6 +89,28 @@ module WayOfWorking
             end
           end
 
+          test 'megalinter badge added to the readme badge panel' do
+            File.write(destination_root.join('README.md'), "# App\n\n#{ReadmeBadge::BADGE_HOLDER_END_TAG}")
+            ReadmeBadge.any_instance.stubs(:github_full_repo_name).returns('org/app')
+
+            run_generator
+
+            actions_url = 'https://github.com/org/app/actions/workflows/mega-linter.yml'
+            assert_file 'README.md' do |content|
+              assert_includes content, "[![MegaLinter](#{actions_url}/badge.svg)](#{actions_url})\n" \
+                                       "#{ReadmeBadge::BADGE_HOLDER_END_TAG}"
+            end
+          end
+
+          test 'megalinter badge skipped without a readme badge panel' do
+            File.write(destination_root.join('README.md'), "# App\n")
+            ReadmeBadge.any_instance.stubs(:github_full_repo_name).returns('org/app')
+
+            run_generator
+
+            assert_file 'README.md', "# App\n"
+          end
+
           private
 
           # This method will copy a vanilla Rakefile into the destination folder
