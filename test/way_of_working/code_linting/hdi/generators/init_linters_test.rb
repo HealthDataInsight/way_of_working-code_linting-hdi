@@ -20,7 +20,12 @@ module WayOfWorking
             run_generator
 
             assert_file '.github/linters/rubocop_defaults.yml'
-            assert_file '.github/workflows/mega-linter.yml'
+            assert_file '.github/workflows/mega-linter.yml' do |content|
+              # MegaLinter runs PR-controlled code, so no stored token and no write access
+              assert_match('persist-credentials: false', content)
+              refute_match(/^\s*token:/, content)
+              refute_match('contents: write', content)
+            end
             assert_file '.mega-linter.yml' do |content|
               refute_match('JAVASCRIPT_ES_PRE_COMMANDS', content)
             end
