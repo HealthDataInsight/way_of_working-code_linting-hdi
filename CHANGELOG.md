@@ -12,6 +12,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - The init command copies a `.yamllint.yml` config (protected in CODEOWNERS)
 
+### Security
+
+- The MegaLinter workflow template no longer uses the `PAT` secret or leaves a token in the checkout (`persist-credentials: false`), and has only read access to repository contents, as MegaLinter runs PR-controlled code; the commented-out apply-fixes steps, which needed those, are removed
+
 ## [1.2.0] - 2026-11-16
 
 ### Added
