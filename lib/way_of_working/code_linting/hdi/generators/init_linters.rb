@@ -132,6 +132,10 @@ module WayOfWorking
             append_to_file '.gitignore', ".rubocop-https---*\n"
           end
 
+          def copy_yamllint_config_file
+            protect_and_copy_file '.yamllint.yml'
+          end
+
           def copy_rubocop_options_file
             protect_and_copy_file '.rubocop'
           end

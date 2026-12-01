@@ -25,6 +25,7 @@ module WayOfWorking
               refute_match('JAVASCRIPT_ES_PRE_COMMANDS', content)
             end
             assert_file '.rubocop'
+            assert_file '.yamllint.yml'
 
             assert_file '.gitignore' do |content|
               assert_match("megalinter-reports/\n", content)
@@ -37,6 +38,7 @@ module WayOfWorking
             assert_no_file '.github/workflows/mega-linter.yml'
             assert_no_file '.mega-linter.yml'
             assert_no_file '.rubocop'
+            assert_no_file '.yamllint.yml'
 
             assert_file '.gitignore' do |content|
               refute_match("megalinter-reports/\n", content)
