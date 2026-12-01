@@ -11,33 +11,9 @@ module WayOfWorking
         class InitLinters < Thor::Group
           include Thor::Actions
           include GithubMetadata
+          include XcodeBuildPhase
 
           source_root ::WayOfWorking::CodeLinting::Hdi.source_root
-
-          LINTING_BUILD_PHASE =
-            "				2F0882F42AAB152D00DB0B2B /* ShellScript */,\n"
-          LINTING_BUILD_PHASE_DETAILS = <<~CONFIG
-            /* Begin PBXShellScriptBuildPhase section */
-            \t\t2F0882F42AAB152D00DB0B2B /* ShellScript */ = {
-            \t\t\tisa = PBXShellScriptBuildPhase;
-            \t\t\tbuildActionMask = 2147483647;
-            \t\t\tfiles = (
-            \t\t\t);
-            \t\t\tinputFileListPaths = (
-            \t\t\t);
-            \t\t\tinputPaths = (
-            \t\t\t);
-            \t\t\toutputFileListPaths = (
-            \t\t\t);
-            \t\t\toutputPaths = (
-            \t\t\t);
-            \t\t\trunOnlyForDeploymentPostprocessing = 0;
-            \t\t\tshellPath = /bin/sh;
-            \t\t\tshellScript = "if [[ \\"$(uname -m)\\" == arm64 ]]; then\\n    export PATH=\\"/opt/homebrew/bin:$PATH\\"\\nfi\\n\\nif which swiftlint > /dev/null; then\\n  swiftlint\\nelse\\n  echo \\"warning: SwiftLint not installed, download from https://github.com/realm/SwiftLint\\"\\nfi\\n";
-            \t\t};
-            /* End PBXShellScriptBuildPhase section */
-
-          CONFIG
 
           # Only for repos with JavaScript: without a package-lock.json, `npm ci` would fail the run
           MEGALINTER_ESLINT_CONFIG = <<~CONFIG
@@ -129,6 +105,10 @@ module WayOfWorking
 
           def gitignore_rubocop_cached_file
             append_to_file '.gitignore', ".rubocop-https---*\n"
+          end
+
+          def copy_yamllint_config_file
+            protect_and_copy_file '.yamllint.yml'
           end
 
           def copy_rubocop_options_file

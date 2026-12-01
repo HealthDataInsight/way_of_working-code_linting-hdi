@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - `way_of_working init code_linting` now adds the MegaLinter status badge to the README badge panel (created by `init readme_badge`) when the project has a GitHub remote
+- The init command copies a `.yamllint.yml` config (protected in CODEOWNERS)
 
 ### Changed
 
@@ -21,6 +22,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Requiring the plugin no longer loads Octokit and Nokogiri, so it no longer undoes way_of_working 2.2's faster startup for every command
 - The GitHub audit rule is no longer loaded inside `rescue LoadError`, so a rule that fails to load now raises instead of silently disappearing from the audit
+
+### Security
+
+- The MegaLinter workflow template no longer uses the `PAT` secret or leaves a token in the checkout (`persist-credentials: false`), and has only read access to repository contents, as MegaLinter runs PR-controlled code; the commented-out apply-fixes steps, which needed those, are removed
 
 ## [1.2.0] - 2026-11-16
 
