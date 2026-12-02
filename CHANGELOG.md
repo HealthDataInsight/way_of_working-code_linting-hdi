@@ -16,7 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - Requires way_of_working `~> 2.2`; the GitHub audit rule can be run on its own with `audit_github --rule code_linting/hdi`
-- The GitHub audit rule now checks that `.github/workflows/mega-linter.yml` matches the template, instead of only checking for a workflow named "MegaLinter", and accepts both the new `actions/workflows/mega-linter.yml` and the older `workflows/MegaLinter` badge URLs
+- The GitHub audit rule now checks that `.github/workflows/mega-linter.yml` and `.yamllint.yml` match their templates, instead of only checking for a workflow named "MegaLinter", and accepts both the new `actions/workflows/mega-linter.yml` and the older `workflows/MegaLinter` badge URLs
 
 ### Fixed
 

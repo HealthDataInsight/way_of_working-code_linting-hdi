@@ -13,6 +13,7 @@ module WayOfWorking
           .github/linters/rubocop_defaults.yml
           .mega-linter.yml
           .rubocop
+          .yamllint.yml
         ].freeze
 
         source_root WayOfWorking::CodeLinting::Hdi.source_root
