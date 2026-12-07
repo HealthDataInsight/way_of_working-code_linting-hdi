@@ -4,13 +4,19 @@
 name: MegaLinter
 
 "on":
-  # Trigger mega-linter at key points in the PR process, not on every push
-  # (no synchronize), to save GitHub Actions minutes
+  # Lint every commit pushed to a PR (synchronize), so secret scanning and SAST
+  # see all of it. The concurrency group below cancels superseded runs.
   pull_request:
     types:
       - opened
+      - synchronize
+      - reopened
       - ready_for_review
       - review_requested
+  # A push to main lints the whole codebase (see VALIDATE_ALL_CODEBASE)
+  push:
+    branches:
+      - main
 
 concurrency:
   group: ${{ github.ref }}-${{ github.workflow }}
@@ -31,7 +37,7 @@ jobs:
     steps:
       # Git Checkout
       - name: Checkout Code
-        uses: actions/checkout@v6.0.2
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           # Keep the token out of .git/config: MegaLinter runs PR-controlled code
           persist-credentials: false
@@ -45,7 +51,7 @@ jobs:
 
         # You can override MegaLinter flavor used to have faster performances
         # More info at https://megalinter.io/latest/flavors/
-        uses: HealthDataInsight/megalinter-custom-flavor-hdi@main
+        uses: HealthDataInsight/megalinter-custom-flavor-hdi@ff0e45256a4f8a8a6a92a7f5da4a5265289415a1 # main
 
         id: ml
 
@@ -85,7 +91,7 @@ jobs:
       # # Upload MegaLinter artifacts
       # - name: Archive production artifacts
       #   if: success() || failure()
-      #   uses: actions/upload-artifact@v4
+      #   uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
       #   with:
       #     name: MegaLinter reports
       #     include-hidden-files: "true"

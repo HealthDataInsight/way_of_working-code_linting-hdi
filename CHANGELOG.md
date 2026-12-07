@@ -15,6 +15,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Security
 
 - The MegaLinter workflow template no longer uses the `PAT` secret or leaves a token in the checkout (`persist-credentials: false`), and has only read access to repository contents, as MegaLinter runs PR-controlled code; the commented-out apply-fixes steps, which needed those, are removed
+- The MegaLinter workflow template now also runs on every commit pushed to a pull request (`synchronize`, and `reopened`), so secret scanning and SAST check every commit in a PR, not only the first. It also runs on pushes to `main`, where it lints the whole codebase; before, `VALIDATE_ALL_CODEBASE` could never be true.
+- The MegaLinter workflow template pins its actions to commit SHAs (`actions/checkout` v7.0.1, the HDI MegaLinter flavor, and the commented-out `actions/upload-artifact` v7.0.2) instead of tags or a branch
 
 ## [1.2.0] - 2026-11-16
 
