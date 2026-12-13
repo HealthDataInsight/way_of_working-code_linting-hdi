@@ -1,0 +1,23 @@
+---
+# Weekly version-update PRs. Minor and patch bumps are grouped into one PR per
+# ecosystem; majors still arrive individually. The Ruby Tests workflow gates each PR.
+version: 2
+
+updates:
+  - package-ecosystem: bundler
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      bundler:
+        update-types: [minor, patch]
+
+  # Only scans .github/workflows, not the MegaLinter template in lib/, which
+  # needs bumping by hand to match .github/workflows/mega-linter.yml
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      github-actions:
+        update-types: [minor, patch]
