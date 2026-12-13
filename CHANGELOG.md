@@ -17,7 +17,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - The generated code linting docs now say the shared config files must match the templates, and to propose changes upstream, instead of telling teams to modify them as needed
 - Requires way_of_working `~> 2.3`; the GitHub audit rule can be run on its own with `audit_github --rule code_linting/hdi`
-- The GitHub audit rule now requires the MegaLinter workflow, `.mega-linter.yml` (with or without the ESLint settings `init` adds for JavaScript), `.github/linters/rubocop_defaults.yml`, `.rubocop` and `.yamllint.yml` to match their templates exactly, ignoring line endings and trailing blank space. Before, it only checked for a workflow named "MegaLinter", and the other files passed if the template appeared anywhere in them, so content such as an extra workflow job could be added around it. Repos that changed these files will fail until they rerun `way_of_working init code_linting`. It accepts both the new `actions/workflows/mega-linter.yml` and the older `workflows/MegaLinter` badge URLs
+- The GitHub audit rule now requires the MegaLinter workflow, `.mega-linter.yml` (with or without the ESLint settings `init` adds for JavaScript), `.github/linters/rubocop_defaults.yml`, `.rubocop` and `.yamllint.yml` to match their templates exactly, ignoring line endings and trailing blank space.
+  Before, it only checked for a workflow named "MegaLinter", and the other files passed if the template appeared anywhere in them, so content such as an extra workflow job could be added around it.
+  Repos that changed these files will fail until they rerun `way_of_working init code_linting`. It accepts both the new `actions/workflows/mega-linter.yml` and the older `workflows/MegaLinter` badge URLs
 
 ### Fixed
 
