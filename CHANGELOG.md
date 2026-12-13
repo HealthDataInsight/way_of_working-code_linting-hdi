@@ -15,18 +15,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- The MegaLinter workflow template uses `actions/checkout@v7.0.1` (and `actions/upload-artifact@v7.0.2` in the commented-out upload step)
-- Requires way_of_working `~> 2.2`; the GitHub audit rule can be run on its own with `audit_github --rule code_linting/hdi`
-- The GitHub audit rule now checks that `.github/workflows/mega-linter.yml` and `.yamllint.yml` match their templates, instead of only checking for a workflow named "MegaLinter", and accepts both the new `actions/workflows/mega-linter.yml` and the older `workflows/MegaLinter` badge URLs
+- Requires way_of_working `~> 2.3`; the GitHub audit rule can be run on its own with `audit_github --rule code_linting/hdi`
+- The GitHub audit rule now requires the MegaLinter workflow, `.mega-linter.yml` (with or without the ESLint settings `init` adds for JavaScript), `.github/linters/rubocop_defaults.yml`, `.rubocop` and `.yamllint.yml` to match their templates exactly, ignoring line endings and trailing blank space. Before, it only checked for a workflow named "MegaLinter", and the other files passed if the template appeared anywhere in them, so content such as an extra workflow job could be added around it. Repos that changed these files will fail until they rerun `way_of_working init code_linting`. It accepts both the new `actions/workflows/mega-linter.yml` and the older `workflows/MegaLinter` badge URLs
 
 ### Fixed
 
+- MegaLinter's ESLint pre-command runs `npm ci --include=dev`, so it installs the project's dev dependencies (eslint and its plugins) even when `NODE_ENV=production`
 - Requiring the plugin no longer loads Octokit and Nokogiri, so it no longer undoes way_of_working 2.2's faster startup for every command
 - The GitHub audit rule is no longer loaded inside `rescue LoadError`, so a rule that fails to load now raises instead of silently disappearing from the audit
 
 ### Security
 
 - The MegaLinter workflow template no longer uses the `PAT` secret or leaves a token in the checkout (`persist-credentials: false`), and has only read access to repository contents, as MegaLinter runs PR-controlled code; the commented-out apply-fixes steps, which needed those, are removed
+- The MegaLinter workflow template pins every action to a commit SHA, including the HDI MegaLinter flavor (was `@main`) and `actions/checkout` v7.0.1, so a push or a moved tag in those repositories can't change what runs in every repo using it
+- `init code_linting` only uses a `github.com` HTTPS or SSH remote with a valid owner and repo name. Before, a crafted remote could add code owners to `CODEOWNERS`, write extra Markdown into the README, or change the org passed to the GitHub API
+- `init code_linting` no longer reads the git remote through a shell, so a project path containing shell syntax such as `$(…)` can't run commands
 
 ## [1.2.0] - 2026-11-16
 

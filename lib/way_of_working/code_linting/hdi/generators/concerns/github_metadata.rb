@@ -10,6 +10,14 @@ module WayOfWorking
         module GithubMetadata
           extend ActiveSupport::Concern
 
+          # The same remote pattern way_of_working uses for its README badges. The org and repo end
+          # up in the README, CODEOWNERS and GitHub API calls, so any other remote is ignored.
+          GITHUB_REMOTE = %r{
+            \A(?:https://|ssh://git@|git@)github\.com[:/]
+            ([A-Za-z0-9](?:[A-Za-z0-9-]{0,38}))/([A-Za-z0-9._-]{1,100}?)
+            (?:\.git)?/?\z
+          }x
+
           private
 
           def code_standards_team
@@ -17,23 +25,24 @@ module WayOfWorking
           end
 
           def github_organisation
-            @github_organisation ||= begin
-              remote_url = `git -C #{destination_root} remote get-url origin`.strip
-              matchdata = remote_url.match(%r{github\.com[:/]([^/]+)/})
-              matchdata[1] if matchdata
-            end
+            github_remote_match&.[](1)
           end
 
           def github_repo_name
-            @github_repo_name ||= begin
-              remote_url = `git -C #{destination_root} remote get-url origin`.strip
-              matchdata = remote_url.match(%r{github\.com[:/][^/]+/([^/]+?)(\.git)?$})
-              matchdata[1] if matchdata
-            end
+            github_remote_match&.[](2)
           end
 
           def github_full_repo_name
-            "#{github_organisation}/#{github_repo_name}" if github_organisation && github_repo_name
+            "#{github_organisation}/#{github_repo_name}" if github_remote_match
+          end
+
+          def github_remote_match
+            return @github_remote_match if defined?(@github_remote_match)
+
+            # Argument array, not a shell string, so destination_root can't inject commands
+            remote_url = IO.popen(['git', '-C', destination_root.to_s, 'remote', 'get-url', 'origin'],
+                                  err: File::NULL, &:read).strip
+            @github_remote_match = remote_url.match(GITHUB_REMOTE)
           end
         end
       end
