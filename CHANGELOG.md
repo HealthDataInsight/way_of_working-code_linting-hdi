@@ -27,6 +27,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Security
 
 - The MegaLinter workflow template no longer uses the `PAT` secret or leaves a token in the checkout (`persist-credentials: false`), and has only read access to repository contents, as MegaLinter runs PR-controlled code; the commented-out apply-fixes steps, which needed those, are removed
+- The MegaLinter workflow template now also runs on every commit pushed to a pull request (`synchronize`, and `reopened`), so secret scanning and SAST check every commit in a PR, not only the first. It also runs on pushes to `main`, where it lints the whole codebase; before, `VALIDATE_ALL_CODEBASE` could never be true.
 - The MegaLinter workflow template pins every action to a commit SHA, including the HDI MegaLinter flavor (was `@main`) and `actions/checkout` v7.0.1, so a push or a moved tag in those repositories can't change what runs in every repo using it
 - `init code_linting` only uses a `github.com` HTTPS or SSH remote with a valid owner and repo name. Before, a crafted remote could add code owners to `CODEOWNERS`, write extra Markdown into the README, or change the org passed to the GitHub API
 - `init code_linting` no longer reads the git remote through a shell, so a project path containing shell syntax such as `$(…)` can't run commands

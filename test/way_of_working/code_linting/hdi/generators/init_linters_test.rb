@@ -25,6 +25,11 @@ module WayOfWorking
               assert_match('persist-credentials: false', content)
               refute_match(/^\s*token:/, content)
               refute_match('contents: write', content)
+              # Lint every PR commit, and the whole codebase on main
+              assert_match(/^      - synchronize$/, content)
+              assert_match(/^  push:\n    branches:\n      - main$/, content)
+              # Third-party actions are pinned to a commit SHA
+              content.scan(/^\s*#?\s*uses: (\S+)/).flatten.each { |action| assert_match(/@\h{40}\z/, action) }
             end
             assert_file '.mega-linter.yml' do |content|
               refute_match('JAVASCRIPT_ES_PRE_COMMANDS', content)

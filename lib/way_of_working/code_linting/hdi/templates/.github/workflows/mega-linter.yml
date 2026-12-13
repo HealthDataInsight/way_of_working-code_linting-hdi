@@ -4,13 +4,19 @@
 name: MegaLinter
 
 "on":
-  # Trigger mega-linter at key points in the PR process, not on every push
-  # (no synchronize), to save GitHub Actions minutes
+  # Lint every commit pushed to a PR (synchronize), so secret scanning and SAST
+  # see all of it. The concurrency group below cancels superseded runs.
   pull_request:
     types:
       - opened
+      - synchronize
+      - reopened
       - ready_for_review
       - review_requested
+  # A push to main lints the whole codebase (see VALIDATE_ALL_CODEBASE)
+  push:
+    branches:
+      - main
 
 concurrency:
   group: ${{ github.ref }}-${{ github.workflow }}
@@ -45,7 +51,7 @@ jobs:
 
         # You can override MegaLinter flavor used to have faster performances
         # More info at https://megalinter.io/latest/flavors/
-        uses: HealthDataInsight/megalinter-custom-flavor-hdi@ff0e45256a4f8a8a6a92a7f5da4a5265289415a1 # main, 3 commits after v10.2.0
+        uses: HealthDataInsight/megalinter-custom-flavor-hdi@ff0e45256a4f8a8a6a92a7f5da4a5265289415a1 # main
 
         id: ml
 
