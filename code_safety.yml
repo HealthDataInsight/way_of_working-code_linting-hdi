@@ -55,7 +55,7 @@ file safety:
   CHANGELOG.md:
     comments:
     reviewed_by: shilpigoeldev
-    safe_revision: a44710c9aa2ed7acdcdfcf36d33988c105390e9a
+    safe_revision: ece9deaf8a4647e7927600cdda66060a5e12a1bd
   CODE_OF_CONDUCT.md:
     comments:
     reviewed_by: timgentry
@@ -67,7 +67,7 @@ file safety:
   Gemfile.lock:
     comments:
     reviewed_by: shilpigoeldev
-    safe_revision: a44710c9aa2ed7acdcdfcf36d33988c105390e9a
+    safe_revision: ece9deaf8a4647e7927600cdda66060a5e12a1bd
   LICENSE.txt:
     comments:
     reviewed_by: shilpigoeldev
@@ -187,7 +187,7 @@ file safety:
   lib/way_of_working/code_linting/hdi/version.rb:
     comments:
     reviewed_by: shilpigoeldev
-    safe_revision: a44710c9aa2ed7acdcdfcf36d33988c105390e9a
+    safe_revision: ece9deaf8a4647e7927600cdda66060a5e12a1bd
   mise.toml:
     comments:
     reviewed_by: timgentry
