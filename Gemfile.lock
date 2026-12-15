@@ -3,7 +3,7 @@ PATH
   specs:
     way_of_working-code_linting-hdi (1.2.0)
       octokit (~> 9.1)
-      way_of_working (~> 2.1)
+      way_of_working (~> 2.3)
       zeitwerk (~> 2.6.18)
 
 GEM
@@ -291,8 +291,9 @@ GEM
     unicode-emoji (4.3.0)
     uri (1.1.2)
     useragent (0.16.11)
-    way_of_working (2.1.0)
+    way_of_working (2.3.0)
       activesupport
+      base64
       faraday-multipart (~> 1.0)
       faraday-retry (~> 2.2)
       git (~> 1.13)

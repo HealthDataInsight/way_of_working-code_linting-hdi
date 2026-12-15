@@ -1,9 +1,12 @@
 # WayOfWorking::CodeLinting::Hdi
 
 <!-- Way of Working: Main Badge Holder Start -->
-![Way of Working Badge](https://img.shields.io/badge/Way_of_Working-v2.1.0-%238169e3?labelColor=black)
+![Way of Working Badge](https://img.shields.io/badge/Way_of_Working-v2.3.0-%238169e3?labelColor=black)
 <!-- Way of Working: Additional Badge Holder Start -->
+[![MegaLinter](https://github.com/HealthDataInsight/way_of_working-code_linting-hdi/actions/workflows/mega-linter.yml/badge.svg)](https://github.com/HealthDataInsight/way_of_working-code_linting-hdi/actions/workflows/mega-linter.yml)
 <!-- Way of Working: Badge Holder End -->
+
+[![Gem Version](https://badge.fury.io/rb/way_of_working-code_linting-hdi.svg)](https://badge.fury.io/rb/way_of_working-code_linting-hdi)
 
 We use [MegaLinter](https://megalinter.io/) for the majority of our code lining, currently with separate Ruby testing with RuboCop.
 
@@ -45,7 +48,7 @@ To install this gem onto your local machine, run `bundle exec rake install`. To 
 
 ## Contributing
 
-Bug reports and pull requests are welcome on GitHub at <https://github.com/HealthDataInsight/way_of_working-code_linting-hdi>. This project is intended to be a safe, welcoming space for collaboration, and contributors are expected to adhere to the [code of conduct](https://github.com/HealthDataInsight/way_of_working-code_linting-hdi/blob/main/CODE_OF_CONDUCT.md).
+Bug reports and pull requests are welcome on GitHub at <https://github.com/HealthDataInsight/way_of_working-code_linting-hdi>. This project is intended to be a safe, welcoming space for collaboration, and contributors are expected to adhere to the [code of conduct](CODE_OF_CONDUCT.md).
 
 ## License
 
@@ -53,4 +56,4 @@ The gem is available as open source under the terms of the [MIT License](https:/
 
 ## Code of Conduct
 
-Everyone interacting in the way_of_working-code_linting-hdi project's codebases, issue trackers, chat rooms and mailing lists is expected to follow the [code of conduct](https://github.com/HealthDataInsight/way_of_working-code_linting-hdi/blob/main/CODE_OF_CONDUCT.md).
+Everyone interacting in the way_of_working-code_linting-hdi project's codebases, issue trackers, chat rooms and mailing lists is expected to follow the [code of conduct](CODE_OF_CONDUCT.md).

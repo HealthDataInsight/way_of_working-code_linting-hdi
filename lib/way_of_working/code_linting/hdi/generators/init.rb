@@ -16,6 +16,9 @@ module WayOfWorking
 
           # Document the linters
           invoke DocumentLinters
+
+          # Add the MegaLinter badge to the README
+          invoke ReadmeBadge
         end
       end
     end

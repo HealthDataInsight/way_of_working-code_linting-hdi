@@ -1,4 +1,5 @@
 require 'test_helper'
+require 'nokogiri'
 
 module WayOfWorking
   module CodeLinting
