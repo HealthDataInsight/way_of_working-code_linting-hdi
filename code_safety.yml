@@ -1,5 +1,9 @@
 ---
 file safety:
+  ".alexignore":
+    comments:
+    reviewed_by: timgentry
+    safe_revision: 2259b72d63d87e6bbb63369f6a25e9ee67eddf7f
   ".alexrc":
     comments:
     reviewed_by: shilpigoeldev
@@ -8,6 +12,10 @@ file safety:
     comments:
     reviewed_by: timgentry
     safe_revision: 82687366222b885cbc41449f5bbd30fe9440cd4c
+  ".github/dependabot.yml":
+    comments:
+    reviewed_by: timgentry
+    safe_revision: 2259b72d63d87e6bbb63369f6a25e9ee67eddf7f
   ".github/linters/rubocop_defaults.yml":
     comments:
     reviewed_by: shilpigoeldev
@@ -18,16 +26,16 @@ file safety:
     safe_revision: 02e7399e8afb0e9de8514d372642192d090c76f1
   ".github/workflows/inclusive-language.yml":
     comments:
-    reviewed_by: shilpigoeldev
-    safe_revision: 8bbae38daf2f7409e817e336db38bb71baaa9220
+    reviewed_by: timgentry
+    safe_revision: 2259b72d63d87e6bbb63369f6a25e9ee67eddf7f
   ".github/workflows/main.yml":
     comments:
-    reviewed_by: shilpigoeldev
-    safe_revision: 8bbae38daf2f7409e817e336db38bb71baaa9220
+    reviewed_by: timgentry
+    safe_revision: 2259b72d63d87e6bbb63369f6a25e9ee67eddf7f
   ".github/workflows/mega-linter.yml":
     comments:
-    reviewed_by: shilpigoeldev
-    safe_revision: 8bbae38daf2f7409e817e336db38bb71baaa9220
+    reviewed_by: timgentry
+    safe_revision: b93dbaa38a2b6f3aae2d0227a9150c634e7b76e0
   ".gitignore":
     comments:
     reviewed_by: timgentry
@@ -40,10 +48,18 @@ file safety:
     comments:
     reviewed_by: shilpigoeldev
     safe_revision: b89ef4afd67d02b6f6ff323bb9accde2dcf2686d
+  ".yamllint.yml":
+    comments:
+    reviewed_by: timgentry
+    safe_revision: f6d14e6aa938067c49d947d8076c0cc4d479471f
   CHANGELOG.md:
     comments:
     reviewed_by: shilpigoeldev
     safe_revision: a44710c9aa2ed7acdcdfcf36d33988c105390e9a
+  CODE_OF_CONDUCT.md:
+    comments:
+    reviewed_by: timgentry
+    safe_revision: 2259b72d63d87e6bbb63369f6a25e9ee67eddf7f
   Gemfile:
     comments:
     reviewed_by: shilpigoeldev
@@ -59,7 +75,7 @@ file safety:
   README.md:
     comments:
     reviewed_by: timgentry
-    safe_revision: 8fff2a6901fc08302f9144a621bfb855c8dd080e
+    safe_revision: 2259b72d63d87e6bbb63369f6a25e9ee67eddf7f
   Rakefile:
     comments:
     reviewed_by: shilpigoeldev
@@ -75,39 +91,55 @@ file safety:
   docs/way_of_working/code-linting/index.md:
     comments:
     reviewed_by: timgentry
-    safe_revision: 9c246b038991ac78d79effd5f960e90a6a3e4547
+    safe_revision: 2259b72d63d87e6bbb63369f6a25e9ee67eddf7f
   docs/way_of_working/code-linting/linters.md:
     comments:
     reviewed_by: shilpigoeldev
     safe_revision: 02e7399e8afb0e9de8514d372642192d090c76f1
+  docs/way_of_working/code-of-conduct.md:
+    comments:
+    reviewed_by: timgentry
+    safe_revision: 2259b72d63d87e6bbb63369f6a25e9ee67eddf7f
+  docs/way_of_working/readme-badges.md:
+    comments:
+    reviewed_by: timgentry
+    safe_revision: 2259b72d63d87e6bbb63369f6a25e9ee67eddf7f
   lib/way_of_working/code_linting/hdi.rb:
     comments:
     reviewed_by: timgentry
-    safe_revision: 9c246b038991ac78d79effd5f960e90a6a3e4547
+    safe_revision: 2259b72d63d87e6bbb63369f6a25e9ee67eddf7f
   lib/way_of_working/code_linting/hdi/generators/concerns/github_metadata.rb:
     comments:
-    reviewed_by: shilpigoeldev
-    safe_revision: 82687366222b885cbc41449f5bbd30fe9440cd4c
+    reviewed_by: timgentry
+    safe_revision: 2259b72d63d87e6bbb63369f6a25e9ee67eddf7f
+  lib/way_of_working/code_linting/hdi/generators/concerns/xcode_build_phase.rb:
+    comments:
+    reviewed_by: timgentry
+    safe_revision: 2259b72d63d87e6bbb63369f6a25e9ee67eddf7f
   lib/way_of_working/code_linting/hdi/generators/document_linters.rb:
     comments:
-    reviewed_by: shilpigoeldev
-    safe_revision: 0fde84514a7cb77b5f887483c8856666158c6f62
+    reviewed_by: timgentry
+    safe_revision: 2259b72d63d87e6bbb63369f6a25e9ee67eddf7f
   lib/way_of_working/code_linting/hdi/generators/exec.rb:
     comments:
     reviewed_by: shilpigoeldev
     safe_revision: 02e7399e8afb0e9de8514d372642192d090c76f1
   lib/way_of_working/code_linting/hdi/generators/init.rb:
     comments:
-    reviewed_by: shilpigoeldev
-    safe_revision: 0c7aeda9a9a90b16cea0f1921e29b21d4f27e5ac
+    reviewed_by: timgentry
+    safe_revision: 2259b72d63d87e6bbb63369f6a25e9ee67eddf7f
   lib/way_of_working/code_linting/hdi/generators/init_linters.rb:
     comments:
-    reviewed_by: shilpigoeldev
-    safe_revision: 8bbae38daf2f7409e817e336db38bb71baaa9220
+    reviewed_by: timgentry
+    safe_revision: 2259b72d63d87e6bbb63369f6a25e9ee67eddf7f
+  lib/way_of_working/code_linting/hdi/generators/readme_badge.rb:
+    comments:
+    reviewed_by: timgentry
+    safe_revision: 2259b72d63d87e6bbb63369f6a25e9ee67eddf7f
   lib/way_of_working/code_linting/hdi/github_audit_rule.rb:
     comments:
-    reviewed_by: shilpigoeldev
-    safe_revision: 0c7aeda9a9a90b16cea0f1921e29b21d4f27e5ac
+    reviewed_by: timgentry
+    safe_revision: 2259b72d63d87e6bbb63369f6a25e9ee67eddf7f
   lib/way_of_working/code_linting/hdi/paths.rb:
     comments:
     reviewed_by: shilpigoeldev
@@ -126,8 +158,8 @@ file safety:
     safe_revision: 0c7aeda9a9a90b16cea0f1921e29b21d4f27e5ac
   lib/way_of_working/code_linting/hdi/templates/.github/workflows/mega-linter.yml:
     comments:
-    reviewed_by: shilpigoeldev
-    safe_revision: 8bbae38daf2f7409e817e336db38bb71baaa9220
+    reviewed_by: timgentry
+    safe_revision: b93dbaa38a2b6f3aae2d0227a9150c634e7b76e0
   lib/way_of_working/code_linting/hdi/templates/.mega-linter.yml:
     comments:
     reviewed_by: shilpigoeldev
@@ -136,10 +168,14 @@ file safety:
     comments:
     reviewed_by: shilpigoeldev
     safe_revision: 0c7aeda9a9a90b16cea0f1921e29b21d4f27e5ac
+  lib/way_of_working/code_linting/hdi/templates/.yamllint.yml:
+    comments:
+    reviewed_by: timgentry
+    safe_revision: f6d14e6aa938067c49d947d8076c0cc4d479471f
   lib/way_of_working/code_linting/hdi/templates/docs/way_of_working/code-linting/index.md.tt:
     comments:
     reviewed_by: timgentry
-    safe_revision: 9c246b038991ac78d79effd5f960e90a6a3e4547
+    safe_revision: 2259b72d63d87e6bbb63369f6a25e9ee67eddf7f
   lib/way_of_working/code_linting/hdi/templates/docs/way_of_working/code-linting/linters.md.tt:
     comments:
     reviewed_by: shilpigoeldev
@@ -152,6 +188,10 @@ file safety:
     comments:
     reviewed_by: shilpigoeldev
     safe_revision: a44710c9aa2ed7acdcdfcf36d33988c105390e9a
+  mise.toml:
+    comments:
+    reviewed_by: timgentry
+    safe_revision: 2259b72d63d87e6bbb63369f6a25e9ee67eddf7f
   test/resources/XcodeApp.xcodeproj/project.pbxproj:
     comments:
     reviewed_by: shilpigoeldev
@@ -162,29 +202,33 @@ file safety:
     safe_revision: b89ef4afd67d02b6f6ff323bb9accde2dcf2686d
   test/way_of_working/code_linting/hdi/generators/document_linters_test.rb:
     comments:
-    reviewed_by: shilpigoeldev
-    safe_revision: 02e7399e8afb0e9de8514d372642192d090c76f1
+    reviewed_by: timgentry
+    safe_revision: 2259b72d63d87e6bbb63369f6a25e9ee67eddf7f
   test/way_of_working/code_linting/hdi/generators/exec_test.rb:
     comments:
     reviewed_by: timgentry
     safe_revision: 2af6973c231a711ae512dc2d3bd3280b11382d6c
+  test/way_of_working/code_linting/hdi/generators/github_metadata_test.rb:
+    comments:
+    reviewed_by: timgentry
+    safe_revision: 2259b72d63d87e6bbb63369f6a25e9ee67eddf7f
   test/way_of_working/code_linting/hdi/generators/init_linters_test.rb:
     comments:
-    reviewed_by: shilpigoeldev
-    safe_revision: 8bbae38daf2f7409e817e336db38bb71baaa9220
+    reviewed_by: timgentry
+    safe_revision: 2259b72d63d87e6bbb63369f6a25e9ee67eddf7f
   test/way_of_working/code_linting/hdi/github_audit_rule_test.rb:
     comments:
     reviewed_by: timgentry
-    safe_revision: 8fff2a6901fc08302f9144a621bfb855c8dd080e
+    safe_revision: 2259b72d63d87e6bbb63369f6a25e9ee67eddf7f
   test/way_of_working/code_linting/hdi/zeitwerk_loader_test.rb:
     comments:
     reviewed_by: timgentry
     safe_revision: 8fff2a6901fc08302f9144a621bfb855c8dd080e
   test/way_of_working/code_linting/hdi_test.rb:
     comments:
-    reviewed_by: shilpigoeldev
-    safe_revision: b89ef4afd67d02b6f6ff323bb9accde2dcf2686d
+    reviewed_by: timgentry
+    safe_revision: 2259b72d63d87e6bbb63369f6a25e9ee67eddf7f
   way_of_working-code_linting-hdi.gemspec:
     comments:
     reviewed_by: timgentry
-    safe_revision: 8fff2a6901fc08302f9144a621bfb855c8dd080e
+    safe_revision: 2259b72d63d87e6bbb63369f6a25e9ee67eddf7f

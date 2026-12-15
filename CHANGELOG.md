@@ -8,6 +8,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-15
+
 ### Added
 
 - `way_of_working init code_linting` now adds the MegaLinter status badge to the README badge panel (created by `init readme_badge`) when the project has a GitHub remote
@@ -89,7 +91,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Added MegaLinter for linting common file formats with generator command and rake task
 - Added a GitHub audit rule to check that linting is used and configured correctly
 
-[unreleased]: https://github.com/HealthDataInsight/way_of_working-code_linting-hdi/compare/v1.2.0...HEAD
+[unreleased]: https://github.com/HealthDataInsight/way_of_working-code_linting-hdi/compare/v1.3.0...HEAD
+[1.3.0]: https://github.com/HealthDataInsight/way_of_working-code_linting-hdi/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/HealthDataInsight/way_of_working-code_linting-hdi/compare/v1.1.2...v1.2.0
 [1.1.2]: https://github.com/HealthDataInsight/way_of_working-code_linting-hdi/compare/v1.1.1...v1.1.2
 [1.1.1]: https://github.com/HealthDataInsight/way_of_working-code_linting-hdi/compare/v1.0.0...v1.1.1
