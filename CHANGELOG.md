@@ -8,6 +8,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- The generated linters docs escape Markdown and HTML characters in text taken from the MegaLinter supported linters page, and skip rows whose link isn't an https megalinter.io URL or whose linter id isn't a MegaLinter-style constant
+
 ## [1.3.0] - 2026-12-15
 
 ### Added
