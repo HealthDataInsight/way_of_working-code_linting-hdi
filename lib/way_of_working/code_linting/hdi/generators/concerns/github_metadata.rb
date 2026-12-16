@@ -39,8 +39,9 @@ module WayOfWorking
           def github_remote_match
             return @github_remote_match if defined?(@github_remote_match)
 
-            # Argument array, not a shell string, so destination_root can't inject commands
-            remote_url = IO.popen(['git', '-C', destination_root.to_s, 'remote', 'get-url', 'origin'],
+            # Argument array, not a shell string, so destination_root can't inject commands.
+            # Reads the configured URL, as `remote get-url` applies local url.*.insteadOf rewrites
+            remote_url = IO.popen(['git', '-C', destination_root.to_s, 'config', '--get', 'remote.origin.url'],
                                   err: File::NULL, &:read).strip
             @github_remote_match = remote_url.match(GITHUB_REMOTE)
           end
