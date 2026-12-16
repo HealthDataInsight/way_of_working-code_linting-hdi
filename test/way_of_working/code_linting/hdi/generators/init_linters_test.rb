@@ -161,6 +161,63 @@ module WayOfWorking
             end
           end
 
+          test 'swiftlint build phase added only to the main target of a multi-target xcode project' do
+            prepare_xcode_project
+            pbxproj = destination_root.join('XcodeApp.xcodeproj/project.pbxproj')
+            content = File.read(pbxproj)
+            # Add a test target, defined before the app target, and listed after it in the project
+            test_target = <<~TARGET
+              \t\t2FF0B6002AAF5257001F5DEE /* XcodeAppTests */ = {
+              \t\t\tisa = PBXNativeTarget;
+              \t\t\tbuildPhases = (
+              \t\t\t\t2FF0B6012AAF5257001F5DEE /* Sources */,
+              \t\t\t);
+              \t\t\tname = XcodeAppTests;
+              \t\t};
+            TARGET
+            content.sub!("/* Begin PBXNativeTarget section */\n", "\\0#{test_target}")
+            content.sub!("\t\t\t\t2FF0B60B2AAF5257001F5DEE /* XcodeApp */,\n",
+                         "\\0\t\t\t\t2FF0B6002AAF5257001F5DEE /* XcodeAppTests */,\n")
+            File.write(pbxproj, content)
+
+            run_generator
+
+            assert_file 'XcodeApp.xcodeproj/project.pbxproj' do |content|
+              assert_equal 1, content.scan(InitLinters::LINTING_BUILD_PHASE).size
+              assert_includes content, "/* XcodeApp */ = {\n\t\t\tisa = PBXNativeTarget;\n" \
+                                       "\t\t\tbuildConfigurationList = 2FF0B61A2AAF5258001F5DEE " \
+                                       "/* Build configuration list for PBXNativeTarget \"XcodeApp\" */;\n" \
+                                       "\t\t\tbuildPhases = (\n#{InitLinters::LINTING_BUILD_PHASE}"
+              assert_equal 1, content.scan(InitLinters::LINTING_BUILD_PHASE_DETAILS).size
+            end
+          end
+
+          test 'swiftlint build phase added to xcode project without a resources build phase' do
+            prepare_xcode_project
+            pbxproj = destination_root.join('XcodeApp.xcodeproj/project.pbxproj')
+            content = File.read(pbxproj)
+            content.sub!(%r{/\* Begin PBXResourcesBuildPhase section \*/.*?/\* End PBXResourcesBuildPhase section \*/\n\n}m, '')
+            File.write(pbxproj, content)
+
+            run_generator
+
+            assert_file 'XcodeApp.xcodeproj/project.pbxproj' do |content|
+              assert_includes content, InitLinters::LINTING_BUILD_PHASE
+              assert_includes content, InitLinters::LINTING_BUILD_PHASE_DETAILS
+            end
+          end
+
+          test 'xcode project left unchanged when the swiftlint build phase cannot be fully added' do
+            prepare_xcode_project
+            pbxproj = destination_root.join('XcodeApp.xcodeproj/project.pbxproj')
+            content = File.read(pbxproj).sub("/* Begin PBXSourcesBuildPhase section */\n", '')
+            File.write(pbxproj, content)
+
+            run_generator
+
+            assert_file 'XcodeApp.xcodeproj/project.pbxproj', content
+          end
+
           test 'megalinter badge added to the readme badge panel' do
             File.write(destination_root.join('README.md'), "# App\n\n#{ReadmeBadge::BADGE_HOLDER_END_TAG}")
             ReadmeBadge.any_instance.stubs(:github_full_repo_name).returns('org/app')
