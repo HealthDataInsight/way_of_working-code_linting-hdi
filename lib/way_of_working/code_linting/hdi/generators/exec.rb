@@ -11,6 +11,9 @@ module WayOfWorking
         class Exec < Thor::Group
           argument :path, type: :string, required: false, desc: 'Optional path of the file to lint'
 
+          # Pinned so each run executes a known release; bump deliberately
+          MEGA_LINTER_RUNNER = 'mega-linter-runner@10.2.0'
+
           desc 'This runs the linter on this project'
 
           def run_first
@@ -28,7 +31,7 @@ module WayOfWorking
 
           # Run MegaLinter
           def prep_and_run_megalinter
-            command = ['npx', 'mega-linter-runner', '--remove-container']
+            command = ['npx', MEGA_LINTER_RUNNER, '--remove-container']
             # Configure MegaLinter to only lint a specific file or folder, if defined
             command.prepend("MEGALINTER_FILES_TO_LINT=\"#{path}\"") if path
             # We only want reports created in the working directory

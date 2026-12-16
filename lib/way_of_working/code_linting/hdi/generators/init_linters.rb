@@ -27,6 +27,12 @@ module WayOfWorking
 
           CONFIG
 
+          NPM_INSTALL_ESLINT = 'npm install --save-dev --save-exact --ignore-scripts --no-audit --no-fund ' \
+                               'eslint@10.14.0 ' \
+                               'eslint-plugin-cypress@7.0.4 ' \
+                               'globals@17.14.0 ' \
+                               'neostandard@0.14.1'
+
           def give_code_standards_team_rw_access_to_repo
             return unless github_organisation && github_full_repo_name
 
@@ -73,11 +79,8 @@ module WayOfWorking
               remove_file '.eslintignore'
               protect_and_copy_file 'eslint.config.js'
 
-              run 'npm install --save-dev ' \
-                  'eslint@^10.14.0 ' \
-                  'eslint-plugin-cypress@^7.0.4 ' \
-                  'globals@^17.14.0 ' \
-                  'neostandard@^0.14.1'
+              # Exact versions, no install scripts, and no GitHub token in the npm environment
+              run NPM_INSTALL_ESLINT, env: { 'GITHUB_TOKEN' => nil }
               run 'npm pkg set scripts.lint="eslint ." scripts.lint:fix="eslint . --fix"'
             else
               say 'No JavaScript files found, skipping ESLint configuration'
