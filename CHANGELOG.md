@@ -10,6 +10,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- `init` installs the ESLint packages at exact versions with `--ignore-scripts`, and without `GITHUB_TOKEN` in the npm environment
+- `exec` runs a pinned `mega-linter-runner` version instead of whatever npm serves as latest
+- The test workflow no longer persists the checkout token in `.git/config` and only has `contents: read` permission
 - The generated linters docs escape Markdown and HTML characters in text taken from the MegaLinter supported linters page, and skip rows whose link isn't an https megalinter.io URL or whose linter id isn't a MegaLinter-style constant
 - The GitHub organisation is read from the configured `origin` URL, so it's still found when git `url.*.insteadOf` rewrites are set
 

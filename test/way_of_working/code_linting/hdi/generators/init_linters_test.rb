@@ -69,7 +69,7 @@ module WayOfWorking
             File.write(destination_root.join('app.js'), '')
             File.write(destination_root.join('.eslintrc.js'), '')
             File.write(destination_root.join('.eslintignore'), '')
-            InitLinters.any_instance.expects(:run).with(regexp_matches(/\Anpm install --save-dev eslint@/))
+            InitLinters.any_instance.expects(:run).with(InitLinters::NPM_INSTALL_ESLINT, env: { 'GITHUB_TOKEN' => nil })
             InitLinters.any_instance.expects(:run).
               with('npm pkg set scripts.lint="eslint ." scripts.lint:fix="eslint . --fix"')
 
@@ -80,6 +80,16 @@ module WayOfWorking
             assert_no_file '.eslintignore'
             assert_file '.mega-linter.yml' do |content|
               assert_match('JAVASCRIPT_ES_PRE_COMMANDS', content)
+            end
+          end
+
+          test 'eslint npm install pins exact versions without install scripts' do
+            command = InitLinters::NPM_INSTALL_ESLINT
+
+            assert_includes command, '--ignore-scripts'
+            assert_includes command, '--save-exact'
+            command.split.grep(/@/).each do |package|
+              assert_match(/\A[a-z-]+@\d+\.\d+\.\d+\z/, package)
             end
           end
 

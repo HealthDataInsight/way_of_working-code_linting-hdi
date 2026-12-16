@@ -20,6 +20,16 @@ module WayOfWorking
             end
           end
 
+          test 'megalinter runner is pinned to an exact version' do
+            generator_class.any_instance.stubs(:run_rubocop).returns(true)
+            generator_class.any_instance.expects(:run_megalinter).
+              with { |command| command.include?(Exec::MEGA_LINTER_RUNNER) }.returns(true)
+
+            run_generator
+
+            assert_match(/\Amega-linter-runner@\d+\.\d+\.\d+\z/, Exec::MEGA_LINTER_RUNNER)
+          end
+
           test 'generator aborts if linters error' do
             Rainbow.enabled = false
 
