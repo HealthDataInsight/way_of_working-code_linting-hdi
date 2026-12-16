@@ -33,11 +33,18 @@ module WayOfWorking
                                'globals@17.14.0 ' \
                                'neostandard@0.14.1'
 
+          # Dependencies, plus the folders the eslint.config.js template ignores, aren't the project's own JavaScript
+          NON_PROJECT_JAVASCRIPT = %r{(\A|/)node_modules/|\A(coverage|megalinter-reports|public|vendor)/}
+
+          MISSING_GITHUB_TOKEN_MESSAGE = 'Skipping granting code-standards-team write access: set GITHUB_TOKEN ' \
+                                         'to a token that can manage the repository, or grant access manually'
+
           def give_code_standards_team_rw_access_to_repo
             return unless github_organisation && github_full_repo_name
 
-            client = octokit_client
+            return say(MISSING_GITHUB_TOKEN_MESSAGE, :yellow) unless ENV['GITHUB_TOKEN']
 
+            client = octokit_client
             say "Adding #{code_standards_team} team with write access to #{github_full_repo_name}..."
 
             client.add_team_repository(
@@ -103,11 +110,11 @@ module WayOfWorking
           end
 
           def gitignore_reports_folder
-            append_to_file '.gitignore', "megalinter-reports/\n"
+            append_line_to_file '.gitignore', 'megalinter-reports/'
           end
 
           def gitignore_rubocop_cached_file
-            append_to_file '.gitignore', ".rubocop-https---*\n"
+            append_line_to_file '.gitignore', '.rubocop-https---*'
           end
 
           def copy_yamllint_config_file
@@ -137,9 +144,7 @@ module WayOfWorking
               # Lazy-loaded so requiring the plugin doesn't slow every command
               require 'octokit'
 
-              # Try to use GITHUB_TOKEN environment variable, or let Octokit use netrc
-              token = ENV.fetch('GITHUB_TOKEN', nil)
-              Octokit::Client.new(access_token: token)
+              Octokit::Client.new(access_token: ENV.fetch('GITHUB_TOKEN'))
             end
           end
 
@@ -155,9 +160,9 @@ module WayOfWorking
           end
 
           def javascript_files_present?
-            Dir.glob(File.join(destination_root, '**/*.{js,jsx,mjs,cjs}')).
-              reject { |file| file.end_with?('eslint.config.js') }.
-              reject { |file| file.include?('/megalinter-reports/') }.
+            Dir.glob('**/*.{js,jsx,mjs,cjs}', base: destination_root).
+              reject { |file| file == 'eslint.config.js' }.
+              grep_v(NON_PROJECT_JAVASCRIPT).
               any?
           end
 
@@ -189,8 +194,17 @@ module WayOfWorking
             owner = "@#{github_organisation}/#{code_standards_team}"
 
             files.each do |file|
-              append_to_file codeowners_path, "#{file} #{owner}\n"
+              append_line_to_file codeowners_path, "#{file} #{owner}"
             end
+          end
+
+          # Starts a new line if the file doesn't end with one, so the entry isn't merged into the last line
+          def append_line_to_file(path, line)
+            full_path = File.expand_path(path, destination_root)
+            content = File.exist?(full_path) ? File.read(full_path) : ''
+            separator = behavior == :revoke || content.empty? || content.end_with?("\n") ? '' : "\n"
+
+            append_to_file path, "#{separator}#{line}\n"
           end
         end
       end

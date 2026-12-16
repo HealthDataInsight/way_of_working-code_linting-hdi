@@ -15,6 +15,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The test workflow no longer persists the checkout token in `.git/config` and only has `contents: read` permission
 - The generated linters docs escape Markdown and HTML characters in text taken from the MegaLinter supported linters page, and skip rows whose link isn't an https megalinter.io URL or whose linter id isn't a MegaLinter-style constant
 - The GitHub organisation is read from the configured `origin` URL, so it's still found when git `url.*.insteadOf` rewrites are set
+- `init` starts CODEOWNERS and `.gitignore` entries on a new line when the existing file doesn't end with one, instead of merging them into its last line
+- `init` no longer treats JavaScript under `node_modules/`, `vendor/`, `public/`, `coverage/` or `megalinter-reports/` as a JavaScript project, so it doesn't set up ESLint for it
+- `init` says it is skipping the code-standards-team access grant when `GITHUB_TOKEN` isn't set, instead of attempting it unauthenticated (the netrc fallback it mentioned never worked)
 
 ## [1.3.0] - 2026-12-15
 

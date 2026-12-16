@@ -1,4 +1,5 @@
 require 'test_helper'
+require 'octokit'
 
 module WayOfWorking
   module CodeLinting
@@ -83,6 +84,55 @@ module WayOfWorking
             end
           end
 
+          test 'vendored and dependency javascript does not trigger eslint setup' do
+            %w[node_modules/pkg public/assets vendor/js coverage megalinter-reports app/node_modules/x].each do |dir|
+              FileUtils.mkdir_p(destination_root.join(dir))
+              File.write(destination_root.join(dir, 'lib.js'), '')
+            end
+            InitLinters.any_instance.expects(:run).never
+
+            run_generator
+
+            assert_no_file 'eslint.config.js'
+            assert_file '.mega-linter.yml' do |content|
+              refute_match('JAVASCRIPT_ES_PRE_COMMANDS', content)
+            end
+          end
+
+          test 'codeowners entries start on a new line and are not duplicated' do
+            InitLinters.any_instance.stubs(:github_organisation).returns('org')
+            FileUtils.mkdir_p(destination_root.join('.github'))
+            File.write(destination_root.join('.github/CODEOWNERS'), '*.rb @org/ruby-team')
+            File.write(destination_root.join('.gitignore'), 'tmp/')
+
+            2.times { run_generator }
+
+            assert_file '.github/CODEOWNERS' do |content|
+              assert content.start_with?("*.rb @org/ruby-team\n/.github/linters/ @org/code-standards-team\n")
+              assert_equal 1, content.scan('/.github/linters/ @org/code-standards-team').size
+            end
+            assert_file '.gitignore', "tmp/\nmegalinter-reports/\n.rubocop-https---*\n"
+          end
+
+          test 'team access is skipped without a github token' do
+            InitLinters.any_instance.stubs(:github_organisation).returns('org')
+            InitLinters.any_instance.stubs(:github_full_repo_name).returns('org/app')
+            InitLinters.any_instance.expects(:octokit_client).never
+
+            output = with_github_token(nil) { run_generator }
+
+            assert_match 'set GITHUB_TOKEN', output
+          end
+
+          test 'team access is granted with a github token' do
+            InitLinters.any_instance.stubs(:github_organisation).returns('org')
+            InitLinters.any_instance.stubs(:github_full_repo_name).returns('org/app')
+            Octokit::Client.expects(:new).with(access_token: 'secret').returns(client = mock)
+            client.expects(:add_team_repository).with('org/code-standards-team', 'org/app', permission: 'push')
+
+            with_github_token('secret') { run_generator }
+          end
+
           test 'eslint npm install pins exact versions without install scripts' do
             command = InitLinters::NPM_INSTALL_ESLINT
 
@@ -134,6 +184,14 @@ module WayOfWorking
           end
 
           private
+
+          def with_github_token(token)
+            original = ENV.fetch('GITHUB_TOKEN', nil)
+            ENV['GITHUB_TOKEN'] = token
+            yield
+          ensure
+            ENV['GITHUB_TOKEN'] = original
+          end
 
           # This method will copy a vanilla Rakefile into the destination folder
           def prepare_xcode_project
