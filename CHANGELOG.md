@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - The generated linters docs escape Markdown and HTML characters in text taken from the MegaLinter supported linters page, and skip rows whose link isn't an https megalinter.io URL or whose linter id isn't a MegaLinter-style constant
+- The GitHub organisation is read from the configured `origin` URL, so it's still found when git `url.*.insteadOf` rewrites are set
 
 ## [1.3.0] - 2026-12-15
 

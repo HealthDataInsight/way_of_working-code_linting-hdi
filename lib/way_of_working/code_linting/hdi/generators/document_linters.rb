@@ -51,16 +51,21 @@ module WayOfWorking
           def parse_linter_types_html
             # Lazy-loaded so requiring the plugin doesn't slow every command
             require 'nokogiri'
-            require 'open-uri'
 
             # Parse HTML from the supported linters URL
-            doc = Nokogiri::HTML(URI.parse(SUPPORTED_LINTERS_URL).read)
+            doc = Nokogiri::HTML(supported_linters_html)
 
             doc.css('article h2').each do |h2|
               type = SupportedLinter.escape_markdown(h2.text.strip)
 
               yield type, h2.next_element&.css('tbody tr') || []
             end
+          end
+
+          def supported_linters_html
+            require 'open-uri'
+
+            URI.parse(SUPPORTED_LINTERS_URL).read
           end
 
           def parse_linter_rows(html_rows)
