@@ -51,29 +51,52 @@ module WayOfWorking
           def parse_linter_types_html
             # Lazy-loaded so requiring the plugin doesn't slow every command
             require 'nokogiri'
-            require 'open-uri'
 
             # Parse HTML from the supported linters URL
-            doc = Nokogiri::HTML(URI.parse(SUPPORTED_LINTERS_URL).read)
+            doc = Nokogiri::HTML(supported_linters_html)
 
             doc.css('article h2').each do |h2|
-              type = h2.text.strip
+              type = SupportedLinter.escape_markdown(h2.text.strip)
 
               yield type, h2.next_element&.css('tbody tr') || []
             end
+          end
+
+          def supported_linters_html
+            require 'open-uri'
+
+            URI.parse(SUPPORTED_LINTERS_URL).read
           end
 
           def parse_linter_rows(html_rows)
             # Iterate over each linter in the current type
             html_rows.each do |tr|
               tds = tr.css('td')
-              constant_name = tds[2].css('a')[1].text
+              name_anchor, constant_anchor = tds[2].css('a')
+              constant_name = constant_anchor.text
               language = tds[1].text.sub(/\s\([^)]+\)\z/, '')
-              name = tds[2].css('a')[0].text
-              link = tds[2].css('a')[0].attributes['href'].value.sub(/\A\.\./, 'https://megalinter.io/latest')
+              link = linter_link(name_anchor['href'])
 
-              yield constant_name, language, name, link
+              # The page is third-party content, so skip rows we can't safely write into the docs
+              next skip_linter_row unless constant_name.match?(/\A[A-Z0-9_]+\z/) && link
+
+              yield constant_name, language, name_anchor.text, link
             end
+          end
+
+          def skip_linter_row
+            say_status :skip, "Unexpected linter row from #{SUPPORTED_LINTERS_URL}", :yellow
+          end
+
+          # Resolves the href against the page URL and only accepts https links on megalinter.io
+          def linter_link(href)
+            uri = URI.join(SUPPORTED_LINTERS_URL, href.to_s.strip)
+            return unless uri.is_a?(URI::HTTPS) && uri.host == URI.parse(SUPPORTED_LINTERS_URL).host
+
+            # Parentheses are valid in URLs but would end the Markdown link early
+            uri.to_s.gsub('(', '%28').gsub(')', '%29')
+          rescue URI::Error
+            nil
           end
 
           # Load enabled linters from the YAML config file

@@ -41,6 +41,14 @@ module WayOfWorking
           'Visual Basic .Net' => 'VB.Net'
         }.freeze
 
+        # Characters with meaning in Markdown tables, links or inline HTML
+        MARKDOWN_SPECIAL_CHARACTERS = /[\\`*_{}\[\]()<>|]/
+
+        # Escapes scraped text so it renders literally in the generated Markdown
+        def self.escape_markdown(text)
+          text.to_s.gsub(/\s+/, ' ').strip.gsub(MARKDOWN_SPECIAL_CHARACTERS) { |char| "\\#{char}" }
+        end
+
         attr_accessor :name, :link, :enabled_linters, :sorter
 
         def initialize(language, constant_name, name, link, enabled_linters)
@@ -63,7 +71,7 @@ module WayOfWorking
           # Use mapped language name if available
           language = LANGUAGE_MAPPINGS[language] if LANGUAGE_MAPPINGS.key?(language)
 
-          language
+          self.class.escape_markdown(language)
         end
 
         def constant_name
@@ -74,7 +82,7 @@ module WayOfWorking
         end
 
         def details
-          return "[#{name}](#{link})" if enabled_linters.include?(@original_constant_name)
+          return "[#{self.class.escape_markdown(name)}](#{link})" if enabled_linters.include?(@original_constant_name)
 
           details = 'Not Used'
 
