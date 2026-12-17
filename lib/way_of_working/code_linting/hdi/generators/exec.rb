@@ -26,7 +26,7 @@ module WayOfWorking
           def prep_and_run_rubocop
             say(Rainbow('Running RuboCop...').yellow)
 
-            @rubocop_ok = run_rubocop(ARGV[2..])
+            @rubocop_ok = run_rubocop(Array(path))
           end
 
           # Run MegaLinter
@@ -54,12 +54,6 @@ module WayOfWorking
           end
 
           private
-
-          def path_directory
-            return path if File.directory?(path)
-
-            File.dirname(path)
-          end
 
           def run_rubocop(arguments) # rubocop:disable Naming/PredicateMethod -- runs RuboCop, returns success
             # We lazy-load RuboCop so that the task doesn't dramatically impact the
