@@ -18,6 +18,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `init` starts CODEOWNERS and `.gitignore` entries on a new line when the existing file doesn't end with one, instead of merging them into its last line
 - `init` no longer treats JavaScript under `node_modules/`, `vendor/`, `public/`, `coverage/` or `megalinter-reports/` as a JavaScript project, so it doesn't set up ESLint for it
 - `init` says it is skipping the code-standards-team access grant when `GITHUB_TOKEN` isn't set, instead of attempting it unauthenticated (the netrc fallback it mentioned never worked)
+- `init` adds the SwiftLint build phase to the Xcode project's main target only, instead of sharing it across every target
+- `init` adds the SwiftLint build phase to Xcode projects without a Resources build phase, and leaves the project file untouched if it can't add the whole phase
 
 ## [1.3.0] - 2026-12-15
 

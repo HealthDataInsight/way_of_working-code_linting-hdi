@@ -6,6 +6,8 @@ module WayOfWorking
       module Generators
         # The Xcode build phase that runs SwiftLint, injected by InitLinters
         module XcodeBuildPhase
+          # Every target that compiles code has a Sources build phase, unlike Resources
+          LINTING_BUILD_PHASE_DETAILS_ANCHOR = "/* Begin PBXSourcesBuildPhase section */\n"
           LINTING_BUILD_PHASE =
             "				2F0882F42AAB152D00DB0B2B /* ShellScript */,\n"
           LINTING_BUILD_PHASE_DETAILS = <<~CONFIG

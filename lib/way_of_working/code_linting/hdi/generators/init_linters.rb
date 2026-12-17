@@ -128,13 +128,17 @@ module WayOfWorking
           def inject_swiftlint_into_xcode_project_build_process
             return unless xcode_project_file && File.exist?(xcode_project_file)
 
-            inject_into_file xcode_project_file,
-                             LINTING_BUILD_PHASE,
-                             after: "buildPhases = (\n"
+            content = File.read(xcode_project_file)
+            build_phases_anchor = xcode_main_target_build_phases_anchor(content)
+            # Check both anchors first, so we never leave a reference to an undefined build phase
+            unless build_phases_anchor && content.include?(LINTING_BUILD_PHASE_DETAILS_ANCHOR)
+              say 'Could not find the main target and sources build phase in the Xcode project, ' \
+                  'skipping SwiftLint build phase'
+              return
+            end
 
-            inject_into_file xcode_project_file,
-                             LINTING_BUILD_PHASE_DETAILS,
-                             after: "/* End PBXResourcesBuildPhase section */\n\n"
+            inject_into_file xcode_project_file, LINTING_BUILD_PHASE, after: build_phases_anchor
+            inject_into_file xcode_project_file, LINTING_BUILD_PHASE_DETAILS, before: LINTING_BUILD_PHASE_DETAILS_ANCHOR
           end
 
           private
@@ -168,6 +172,16 @@ module WayOfWorking
 
           def xcode_project_file
             Dir.glob(File.join(destination_root, '*.xcodeproj/project.pbxproj')).first
+          end
+
+          # Matches the buildPhases list of the project's first target only (usually the app),
+          # so the single build phase object isn't shared by every target
+          def xcode_main_target_build_phases_anchor(content)
+            uuid = content[/^\t\t\ttargets = \(\n\t\t\t\t(\h{24}) /, 1]
+            return unless uuid
+
+            anchor = %r{^\t\t#{uuid} /\* [^\n]* \*/ = \{\n(?:\t\t\t[^\n]*\n)*?\t\t\tbuildPhases = \(\n}
+            anchor if content.match?(anchor)
           end
 
           def create_file_if_missing(path)
