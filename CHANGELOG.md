@@ -22,6 +22,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `init` adds the SwiftLint build phase to Xcode projects without a Resources build phase, and leaves the project file untouched if it can't add the whole phase
 - `init` skips the linters docs with a warning, instead of aborting before the README badge step, when the MegaLinter supported linters page can't be fetched (now with explicit timeouts) or has rows without the expected cells
 - `init` no longer fails when an existing `.mega-linter.yml` is empty, has no `ENABLE_LINTERS` list, or uses YAML aliases or dates, and reads it once instead of once per linter
+- `exec` passes its own path argument to RuboCop instead of reading the process's command-line arguments, so it also works when run programmatically
 
 ## [1.3.0] - 2026-12-15
 

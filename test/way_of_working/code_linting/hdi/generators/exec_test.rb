@@ -20,6 +20,18 @@ module WayOfWorking
             end
           end
 
+          test 'rubocop is given the path argument, or nothing when there is none' do
+            generator_class.any_instance.stubs(:run_megalinter).returns(true)
+            # run_generator appends Rails options that would be taken as the path, so start the generator directly
+            start = ->(args) { capture(:stdout) { generator_class.start(args, destination_root:) } }
+
+            generator_class.any_instance.expects(:run_rubocop).with([]).returns(true)
+            assert_nothing_raised { start.call([]) }
+
+            generator_class.any_instance.expects(:run_rubocop).with(['lib/foo.rb']).returns(true)
+            assert_nothing_raised { start.call(%w[lib/foo.rb]) }
+          end
+
           test 'megalinter runner is pinned to an exact version' do
             generator_class.any_instance.stubs(:run_rubocop).returns(true)
             generator_class.any_instance.expects(:run_megalinter).
