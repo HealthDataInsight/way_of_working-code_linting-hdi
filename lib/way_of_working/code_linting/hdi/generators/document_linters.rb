@@ -22,11 +22,15 @@ module WayOfWorking
 
           # Method to prepare the list of linters from the supported linters URL
           def prepare_linter_lists
+            html = supported_linters_html
+            # Leave the rest of init (e.g. the README badge) to run if the page can't be fetched
+            return if html.nil?
+
             # Initialize an empty hash for linter types
             @types = {}
 
             # Iterate over each linter type in the parsed HTML
-            parse_linter_types_html do |type, html_rows|
+            parse_linter_types_html(html) do |type, html_rows|
               # Scraped page adds heading-only sections (e.g. "Comments") with no table
               next if html_rows.empty?
 
@@ -42,18 +46,20 @@ module WayOfWorking
 
           # Method to create the linter documentation using a template
           def create_linters_documentation
+            return if @types.nil?
+
             template 'docs/way_of_working/code-linting/linters.md'
             template 'docs/way_of_working/code-linting/index.md'
           end
 
           private
 
-          def parse_linter_types_html
+          def parse_linter_types_html(html)
             # Lazy-loaded so requiring the plugin doesn't slow every command
             require 'nokogiri'
 
             # Parse HTML from the supported linters URL
-            doc = Nokogiri::HTML(supported_linters_html)
+            doc = Nokogiri::HTML(html)
 
             doc.css('article h2').each do |h2|
               type = SupportedLinter.escape_markdown(h2.text.strip)
@@ -64,15 +70,23 @@ module WayOfWorking
 
           def supported_linters_html
             require 'open-uri'
+            require 'openssl'
 
-            URI.parse(SUPPORTED_LINTERS_URL).read
+            URI.parse(SUPPORTED_LINTERS_URL).read(open_timeout: 10, read_timeout: 30)
+          rescue OpenURI::HTTPError, Net::ProtocolError, SocketError, SystemCallError, Timeout::Error, IOError,
+                 OpenSSL::SSL::SSLError => e
+            say_status :skip, "Linter documentation, couldn't fetch #{SUPPORTED_LINTERS_URL}: #{e.message}", :yellow
+            nil
           end
 
           def parse_linter_rows(html_rows)
             # Iterate over each linter in the current type
             html_rows.each do |tr|
               tds = tr.css('td')
-              name_anchor, constant_anchor = tds[2].css('a')
+              name_anchor, constant_anchor = tds[2]&.css('a')
+              # The page layout isn't ours, so skip rows that don't have the expected cells
+              next skip_linter_row unless constant_anchor
+
               constant_name = constant_anchor.text
               language = tds[1].text.sub(/\s\([^)]+\)\z/, '')
               link = linter_link(name_anchor['href'])
@@ -101,8 +115,15 @@ module WayOfWorking
 
           # Load enabled linters from the YAML config file
           def enabled_linters
+            return @enabled_linters if defined?(@enabled_linters)
+
             config_file = File.join(destination_root, '.mega-linter.yml')
-            @enabled_linters ||= File.exist?(config_file) ? YAML.safe_load_file(config_file)['ENABLE_LINTERS'] : []
+            config = File.exist?(config_file) ? YAML.safe_load_file(config_file, aliases: true) : nil
+            # An existing config may use DISABLE instead, or be empty
+            @enabled_linters = config.is_a?(Hash) ? Array(config['ENABLE_LINTERS']) : []
+          rescue Psych::Exception => e
+            say_status :warning, "Couldn't read ENABLE_LINTERS from .mega-linter.yml: #{e.message}", :yellow
+            @enabled_linters = []
           end
         end
       end

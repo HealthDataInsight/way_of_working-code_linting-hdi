@@ -59,6 +59,51 @@ module WayOfWorking
                          linters.map(&:details)
           end
 
+          test 'rows without the expected cells and links are skipped' do
+            gen = WayOfWorking::CodeLinting::Hdi::Generators::DocumentLinters.new
+            gen.stubs(:enabled_linters).returns([])
+            gen.stubs(:say_status)
+            gen.stubs(:supported_linters_html).returns(<<~HTML)
+              <article><h2>Languages</h2><table><tbody>
+                <tr><td></td><td>Ruby</td></tr>
+                <tr><td></td><td>Ruby</td><td><a href="../x">only one link</a></td></tr>
+                #{linter_row.to_html}
+              </tbody></table></article>
+            HTML
+
+            assert_nothing_raised { gen.prepare_linter_lists }
+            assert_equal ['RuboCop'], gen.instance_variable_get(:@types)['Languages'].map(&:name)
+          end
+
+          test 'documentation is skipped, not aborted, when the linters page cannot be fetched' do
+            gen = WayOfWorking::CodeLinting::Hdi::Generators::DocumentLinters.new([], {}, destination_root: destination_root)
+            gen.stubs(:say_status)
+            DocumentLinters.any_instance.unstub(:supported_linters_html)
+            URI::HTTPS.any_instance.stubs(:read).raises(SocketError, 'getaddrinfo failed')
+
+            assert_nothing_raised { gen.invoke_all }
+            assert_no_file 'docs/way_of_working/code-linting/linters.md'
+          end
+
+          test 'enabled_linters is an array, read once, whatever .mega-linter.yml contains' do
+            {
+              "DISABLE:\n  - COPYPASTE\n" => [],
+              '' => [],
+              "ENABLE_LINTERS:\n  - RUBY_RUBOCOP\n" => ['RUBY_RUBOCOP'],
+              "a: &a 1\nb: *a\nENABLE_LINTERS: [RUBY_RUBOCOP]\n" => ['RUBY_RUBOCOP'],
+              "DATE: 2026-12-17\nENABLE_LINTERS: [RUBY_RUBOCOP]\n" => []
+            }.each do |yaml, expected|
+              File.write(File.join(destination_root, '.mega-linter.yml'), yaml)
+              gen = WayOfWorking::CodeLinting::Hdi::Generators::DocumentLinters.new([], {}, destination_root: destination_root)
+              gen.stubs(:say_status)
+
+              assert_equal expected, gen.send(:enabled_linters), yaml
+              YAML.expects(:safe_load_file).never
+              assert_equal expected, gen.send(:enabled_linters)
+              YAML.unstub(:safe_load_file)
+            end
+          end
+
           test 'escape_markdown neutralises Markdown and HTML metacharacters' do
             assert_equal '\\<b\\> \\| a\\_b', SupportedLinter.escape_markdown("<b>\n| a_b")
           end
